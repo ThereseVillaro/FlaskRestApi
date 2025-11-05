@@ -14,12 +14,13 @@ class BookModel(db.Model):
     author = db.Column(db.String(100))
     genre = db.Column(db.String(50))
 
-
+#Book request parser
 book_parser = reqparse.RequestParser()
 book_parser.add_argument("title", type=str, required=True, help="Title cannot be blank")
 book_parser.add_argument("author", type=str, required=True, help="Author is required")
 book_parser.add_argument("genre", type=str)
 
+# Resource for handling multiple books
 class Books(Resource):
 
     def get(self):
